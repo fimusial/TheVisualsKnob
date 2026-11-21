@@ -153,19 +153,19 @@ namespace TVK
 
     int TheVisualsKnobProcessor::getAvailableBufferCount(int channel)
     {
-        if (channel >= channelCount)
+        if (channel < 0 || channel >= channelCount)
         {
             return -1;
         }
 
-        bufferFifos[channel].getAvailablePullCount();
+        return bufferFifos[channel].getAvailablePullCount();
     }
 
     bool TheVisualsKnobProcessor::tryGetBuffer(int channel, std::vector<double>& buffer)
     {
-        if (channel >= channelCount)
+        if (channel < 0 || channel >= channelCount)
         {
-            return -1;
+            return false;
         }
 
         return bufferFifos[channel].tryPull(buffer);
