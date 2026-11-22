@@ -3,7 +3,7 @@
 #include "vstgui/vstgui_uidescription.h"
 #include "vstgui/uidescription/detail/uiviewcreatorattributes.h"
 
-#include "../iaudiodataprovider.h"
+#include "../controllerlookup.h"
 #include "../ui/spectrogramvisualizer.h"
 
 using namespace VSTGUI;
@@ -13,8 +13,7 @@ namespace TVK
     class SpectrogramVisualizerFactory : public ViewCreatorAdapter
     {
     public:
-        SpectrogramVisualizerFactory(IAudioDataProvider& provider)
-            : provider(provider)
+        SpectrogramVisualizerFactory()
         {
             UIViewFactory::registerViewCreator(*this);
         }
@@ -36,10 +35,8 @@ namespace TVK
 
         CView* create(const UIAttributes& attributes, const IUIDescription* description) const override
         {
-            return new SpectrogramVisualizer(provider);
+            TheVisualsKnobController* controller = getController(description);
+            return controller ? new SpectrogramVisualizer(*controller) : nullptr;
         }
-
-    private:
-        IAudioDataProvider& provider;
     };
 }

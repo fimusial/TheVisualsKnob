@@ -21,6 +21,8 @@ namespace TVK
         parameters.addParameter(
             STR16("Visualizer"), nullptr, 0, 0.0, ParameterInfo::kIsHidden, Visualizer);
 
+        // TODO: Bypass
+
         return kResultOk;
     }
 
@@ -46,6 +48,21 @@ namespace TVK
         return kResultOk;
     }
 
+    tresult PLUGIN_API TheVisualsKnobController::notify(IMessage* message)
+    {
+        if (message && FIDStringsEqual(message->getMessageID(), ProviderMessageId))
+        {
+            intptr_t value = 0;
+            if (message->getAttributes()->getInt(ProviderMessageKey, value) == kResultOk)
+            {
+                audioDataProvider = (IAudioDataProvider*)value;
+                return kResultOk;
+            }
+        }
+
+        return EditControllerEx1::notify(message);
+    }
+
     IPlugView* PLUGIN_API TheVisualsKnobController::createView(FIDString)
     {
         std::string uiDescriptionContent = ResourceManager::getFileContent("uidesc.json");
@@ -54,5 +71,10 @@ namespace TVK
 
         VSTGUI::UIDescription* uiDescription = new VSTGUI::UIDescription(contentProvider, nullptr);
         return new VSTGUI::VST3Editor(uiDescription, this, "view");
+    }
+
+    IAudioDataProvider* TheVisualsKnobController::getAudioDataProvider() const
+    {
+        return audioDataProvider;
     }
 }

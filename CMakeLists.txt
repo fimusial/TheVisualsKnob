@@ -26,21 +26,22 @@ smtg_add_vst3plugin(TheVisualsKnob
     source/cids.h
     source/controller.cpp
     source/controller.h
+    source/controllerlookup.h
     source/entry.cpp
+    source/factories/spectrogramvisualizerfactory.h
+    source/factories/switcherfactory.h
+    source/factories/waveformvisualizerfactory.h
     source/iaudiodataprovider.h
     source/processor.cpp
     source/processor.h
     source/resourcemanager.h
-    source/version.h
-    source/factories/switcherfactory.h
-    source/factories/spectrogramvisualizerfactory.h
-    source/factories/waveformvisualizerfactory.h
-    source/ui/switcher.cpp
-    source/ui/switcher.h
     source/ui/spectrogramvisualizer.cpp
     source/ui/spectrogramvisualizer.h
+    source/ui/switcher.cpp
+    source/ui/switcher.h
     source/ui/waveformvisualizer.cpp
     source/ui/waveformvisualizer.h
+    source/version.h
 )
 
 cmrc_add_resource_library(compiled_resources NAMESPACE compiled_resources

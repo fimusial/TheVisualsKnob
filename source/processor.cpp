@@ -22,6 +22,7 @@ namespace TVK
         }
     }
 
+#pragma region VST API
     tresult PLUGIN_API TheVisualsKnobProcessor::initialize(FUnknown* context)
     {
         processContextRequirements = IProcessContextRequirements::kNeedTransportState;
@@ -40,6 +41,23 @@ namespace TVK
     tresult PLUGIN_API TheVisualsKnobProcessor::terminate()
     {
         return AudioEffect::terminate();
+    }
+
+    tresult PLUGIN_API TheVisualsKnobProcessor::connect(IConnectionPoint* other)
+    {
+        tresult result = AudioEffect::connect(other);
+        if (result == kResultOk)
+        {
+            sendProviderToController(this);
+        }
+
+        return result;
+    }
+
+    tresult PLUGIN_API TheVisualsKnobProcessor::disconnect(IConnectionPoint* other)
+    {
+        sendProviderToController(nullptr);
+        return AudioEffect::disconnect(other);
     }
 
     tresult PLUGIN_API TheVisualsKnobProcessor::setBusArrangements(SpeakerArrangement* inputs, int32 numIns, SpeakerArrangement* outputs, int32 numOuts)
@@ -140,7 +158,9 @@ namespace TVK
 
         return kResultOk;
     }
+#pragma endregion VST API
 
+#pragma region IAudioDataProvider
     int TheVisualsKnobProcessor::getChannelCount()
     {
         return channelCount;
@@ -184,6 +204,17 @@ namespace TVK
         }
 
         bufferSize = newValue;
+    }
+#pragma endregion IAudioDataProvider
+
+    void TheVisualsKnobProcessor::sendProviderToController(IAudioDataProvider* provider)
+    {
+        if (IPtr<IMessage> message = owned(allocateMessage()))
+        {
+            message->setMessageID(ProviderMessageId);
+            message->getAttributes()->setInt(ProviderMessageKey, (int64)(intptr_t)provider);
+            sendMessage(message);
+        }
     }
 
     bool TheVisualsKnobProcessor::transferToOutput(ProcessData& data)

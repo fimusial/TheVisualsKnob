@@ -1,14 +1,40 @@
 #include "public.sdk/source/main/pluginfactory.h"
+#include "public.sdk/source/main/moduleinit.h"
 
 #include "cids.h"
 #include "version.h"
 #include "controller.h"
 #include "processor.h"
 
+#include "factories/switcherfactory.h"
+#include "factories/waveformvisualizerfactory.h"
+#include "factories/spectrogramvisualizerfactory.h"
+
 #define stringPluginName "TheVisualsKnob"
 
 using namespace Steinberg;
 using namespace TVK;
+
+static SwitcherFactory* switcherFactory = nullptr;
+static WaveformVisualizerFactory* waveformFactory = nullptr;
+static SpectrogramVisualizerFactory* spectrogramFactory = nullptr;
+
+static Steinberg::ModuleInitializer registerVisualizerFactories([]
+    {
+        switcherFactory = new SwitcherFactory();
+        waveformFactory = new WaveformVisualizerFactory();
+        spectrogramFactory = new SpectrogramVisualizerFactory();
+    });
+
+static Steinberg::ModuleTerminator unregisterVisualizerFactories([]
+    {
+        delete switcherFactory;
+        delete waveformFactory;
+        delete spectrogramFactory;
+        switcherFactory = nullptr;
+        waveformFactory = nullptr;
+        spectrogramFactory = nullptr;
+    });
 
 BEGIN_FACTORY_DEF("fimusial", 
                     "https://github.com/fimusial", 
