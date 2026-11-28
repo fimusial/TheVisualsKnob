@@ -35,7 +35,7 @@
               "origin": "0, 0",
               "size": "400, 400",
               "autosize": "left right top bottom",
-              "template-names": "WaveformTemplate,SpectrogramTemplate",
+              "template-names": "ScopeTemplate,SpectrogramTemplate",
               "template-switch-control": "Visualizer",
               "animation-time": "0"
             }
@@ -52,7 +52,7 @@
           }
         }
       },
-      "WaveformTemplate": {
+      "ScopeTemplate": {
         "attributes": {
           "class": "CViewContainer",
           "origin": "0, 0",
@@ -61,9 +61,9 @@
           "transparent": "false"
         },
         "children": {
-          "WaveformVisualizer": {
+          "ScopeVisualizer": {
             "attributes": {
-              "class": "WaveformVisualizer",
+              "class": "ScopeVisualizer",
               "origin": "0, 0",
               "size": "400, 400",
               "autosize": "left right top bottom"

@@ -1,48 +1,33 @@
-#include "waveformvisualizer.h"
+#include "scopevisualizer.h"
 
 #include "vstgui/lib/platform/iplatformgraphicsdevice.h"
 #include "vstgui/lib/platform/iplatformgraphicspath.h"
 
 namespace TVK
 {
-    WaveformVisualizer::WaveformVisualizer(TheVisualsKnobController& controller)
-        : CView(CRect()),
-        controller(controller)
+    ScopeVisualizer::ScopeVisualizer(TheVisualsKnobController& controller)
+        : VisualizerBase(controller)
     {
         startPolling(PollDelayMs);
     }
 
-    WaveformVisualizer::~WaveformVisualizer()
+    ScopeVisualizer::~ScopeVisualizer()
     {
     }
 
-    void WaveformVisualizer::draw(CDrawContext* context)
+    void ScopeVisualizer::draw(CDrawContext* context)
     {
         CRect viewSize = getViewSize();
         context->setFillColor(backgroundColor);
         context->drawRect(viewSize, kDrawFilled);
 
-        alignWaveform();
-        drawWaveform(context);
+        alignScope();
+        drawScope(context);
 
         setDirty(false);
     }
 
-    void WaveformVisualizer::startPolling(int delayMs)
-    {
-        auto poll = [this](auto*)
-            {
-                IAudioDataProvider* provider = controller.getAudioDataProvider();
-                while (provider && provider->tryGetBuffer(0, buffer))
-                {
-                    invalid();
-                }
-            };
-
-        timer = makeOwned<CVSTGUITimer>(poll, delayMs, true);
-    }
-
-    void WaveformVisualizer::alignWaveform()
+    void ScopeVisualizer::alignScope()
     {
         if (buffer.size() < 2)
         {
@@ -77,7 +62,7 @@ namespace TVK
         }
     }
 
-    void WaveformVisualizer::drawWaveform(CDrawContext* context)
+    void ScopeVisualizer::drawScope(CDrawContext* context)
     {
         if (buffer.size() < 2)
         {
@@ -103,8 +88,8 @@ namespace TVK
         }
 
         CRect viewSize = getViewSize();
-        context->setFrameColor(waveformColor);
-        context->setLineWidth(waveformThickness);
+        context->setFrameColor(ScopeColor);
+        context->setLineWidth(ScopeThickness);
 
         path->beginSubpath(viewSize.getLeftCenter());
 

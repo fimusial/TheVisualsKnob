@@ -28,19 +28,20 @@ smtg_add_vst3plugin(TheVisualsKnob
     source/controller.h
     source/controllerlookup.h
     source/entry.cpp
+    source/factories/scopevisualizerfactory.h
     source/factories/spectrogramvisualizerfactory.h
     source/factories/switcherfactory.h
-    source/factories/waveformvisualizerfactory.h
     source/iaudiodataprovider.h
     source/processor.cpp
     source/processor.h
     source/resourcemanager.h
+    source/ui/scopevisualizer.cpp
+    source/ui/scopevisualizer.h
     source/ui/spectrogramvisualizer.cpp
     source/ui/spectrogramvisualizer.h
     source/ui/switcher.cpp
     source/ui/switcher.h
-    source/ui/waveformvisualizer.cpp
-    source/ui/waveformvisualizer.h
+    source/ui/visualizerbase.h
     source/version.h
 )
 

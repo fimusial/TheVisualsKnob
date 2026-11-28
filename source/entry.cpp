@@ -2,12 +2,11 @@
 #include "public.sdk/source/main/moduleinit.h"
 
 #include "cids.h"
-#include "version.h"
 #include "controller.h"
 #include "processor.h"
 
 #include "factories/switcherfactory.h"
-#include "factories/waveformvisualizerfactory.h"
+#include "factories/scopevisualizerfactory.h"
 #include "factories/spectrogramvisualizerfactory.h"
 
 #define stringPluginName "TheVisualsKnob"
@@ -16,23 +15,23 @@ using namespace Steinberg;
 using namespace TVK;
 
 static SwitcherFactory* switcherFactory = nullptr;
-static WaveformVisualizerFactory* waveformFactory = nullptr;
+static ScopeVisualizerFactory* scopeFactory = nullptr;
 static SpectrogramVisualizerFactory* spectrogramFactory = nullptr;
 
 static Steinberg::ModuleInitializer registerVisualizerFactories([]
     {
         switcherFactory = new SwitcherFactory();
-        waveformFactory = new WaveformVisualizerFactory();
+        scopeFactory = new ScopeVisualizerFactory();
         spectrogramFactory = new SpectrogramVisualizerFactory();
     });
 
 static Steinberg::ModuleTerminator unregisterVisualizerFactories([]
     {
         delete switcherFactory;
-        delete waveformFactory;
+        delete scopeFactory;
         delete spectrogramFactory;
         switcherFactory = nullptr;
-        waveformFactory = nullptr;
+        scopeFactory = nullptr;
         spectrogramFactory = nullptr;
     });
 

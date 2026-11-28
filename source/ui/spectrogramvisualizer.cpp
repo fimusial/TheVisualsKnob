@@ -3,8 +3,7 @@
 namespace TVK
 {
     SpectrogramVisualizer::SpectrogramVisualizer(TheVisualsKnobController& controller)
-        : CView(CRect()),
-        controller(controller)
+        : VisualizerBase(controller)
     {
         startPolling(PollDelayMs);
     }
@@ -20,19 +19,5 @@ namespace TVK
         context->drawRect(viewSize, kDrawFilled);
 
         setDirty(false);
-    }
-
-    void SpectrogramVisualizer::startPolling(int delayMs)
-    {
-        auto poll = [this](auto*)
-            {
-                IAudioDataProvider* provider = controller.getAudioDataProvider();
-                while (provider && provider->tryGetBuffer(0, buffer))
-                {
-                    invalid();
-                }
-            };
-
-        timer = makeOwned<CVSTGUITimer>(poll, delayMs, true);
     }
 }

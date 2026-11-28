@@ -4,28 +4,28 @@
 #include "vstgui/uidescription/detail/uiviewcreatorattributes.h"
 
 #include "../controllerlookup.h"
-#include "../ui/waveformvisualizer.h"
+#include "../ui/scopevisualizer.h"
 
 using namespace VSTGUI;
 
 namespace TVK
 {
-    class WaveformVisualizerFactory : public ViewCreatorAdapter
+    class ScopeVisualizerFactory : public ViewCreatorAdapter
     {
     public:
-        WaveformVisualizerFactory()
+        ScopeVisualizerFactory()
         {
             UIViewFactory::registerViewCreator(*this);
         }
 
-        ~WaveformVisualizerFactory()
+        ~ScopeVisualizerFactory()
         {
             UIViewFactory::unregisterViewCreator(*this);
         }
 
         IdStringPtr getViewName() const override
         {
-            return "WaveformVisualizer";
+            return "ScopeVisualizer";
         }
 
         IdStringPtr getBaseViewName() const override
@@ -36,7 +36,7 @@ namespace TVK
         CView* create(const UIAttributes& attributes, const IUIDescription* description) const override
         {
             TheVisualsKnobController* controller = getController(description);
-            return controller ? new WaveformVisualizer(*controller) : nullptr;
+            return controller ? new ScopeVisualizer(*controller) : nullptr;
         }
     };
 }
