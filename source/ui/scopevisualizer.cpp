@@ -91,21 +91,25 @@ namespace TVK
         context->setFrameColor(ScopeColor);
         context->setLineWidth(ScopeThickness);
 
-        path->beginSubpath(viewSize.getLeftCenter());
-
         int size = aligned.size();
         double halfHeight = viewSize.getHeight() / 2.0;
         double width = viewSize.getWidth();
 
         for (int i = 0; i < size; i += SampleStep)
         {
-            path->addLine(CPoint(
+            CPoint linePoint(
                 (double)i * width / (double)size,
-                halfHeight - aligned[i] * halfHeight
-            ));
-        }
+                halfHeight - aligned[i] * halfHeight);
 
-        path->addLine(viewSize.getRightCenter());
+            if (i == 0)
+            {
+                path->beginSubpath(linePoint);
+            }
+            else
+            {
+                path->addLine(linePoint);
+            }
+        }
 
         path->finishBuilding();
         deviceContext->drawGraphicsPath(*path, PlatformGraphicsPathDrawMode::Stroked, nullptr);
