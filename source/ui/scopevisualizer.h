@@ -17,15 +17,16 @@ namespace TVK
 
     private:
         static const int PollDelayMs = 8;
-        static const int SampleStep = 4;
+        static const int DrawStep = 4;
+        static const int BufferSize = 2048;
 
-        CColor backgroundColor = CColor(17, 17, 17);
-        CColor ScopeColor = CColor(17, 255, 17);
-        int ScopeThickness = 2.0;
+        const CColor backgroundColor = CColor(17, 17, 17);
+        const CColor ScopeColor = CColor(17, 255, 17);
+        static const int ScopeThickness = 2.0;
 
         std::vector<double> aligned;
 
-        void alignScope();
+        void copyAlignedBuffer();
         void drawScope(CDrawContext* context);
     };
 }

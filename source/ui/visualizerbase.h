@@ -19,8 +19,16 @@ namespace TVK
 
         std::vector<double> buffer;
 
-        void startPolling(int delayMs)
+        void startPolling(int delayMs, int bufferSize)
         {
+            IAudioDataProvider* provider = controller.getAudioDataProvider();
+            if (!provider)
+            {
+                return;
+            }
+
+            provider->setBufferSize(bufferSize);
+
             auto poll = [this](auto*)
                 {
                     IAudioDataProvider* provider = controller.getAudioDataProvider();

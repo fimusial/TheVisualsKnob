@@ -8,7 +8,8 @@ namespace TVK
     ScopeVisualizer::ScopeVisualizer(TheVisualsKnobController& controller)
         : VisualizerBase(controller)
     {
-        startPolling(PollDelayMs);
+        startPolling(PollDelayMs, BufferSize);
+        aligned.resize(BufferSize, 0.0);
     }
 
     ScopeVisualizer::~ScopeVisualizer()
@@ -21,29 +22,27 @@ namespace TVK
         context->setFillColor(backgroundColor);
         context->drawRect(viewSize, kDrawFilled);
 
-        alignScope();
+        copyAlignedBuffer();
         drawScope(context);
 
         setDirty(false);
     }
 
-    void ScopeVisualizer::alignScope()
+    void ScopeVisualizer::copyAlignedBuffer()
     {
-        if (buffer.size() < 2)
+        int size = buffer.size();
+        if (size != BufferSize)
         {
             return;
         }
 
-        int size = buffer.size();
         int shift = 0;
         double bestError = 4.0 * size;
-
-        aligned.resize(size, 0.0);
 
         for (int i = 0; i < size; i++)
         {
             double totalError = 0.0;
-            for (int j = 0; j < size && totalError < bestError; j += SampleStep)
+            for (int j = 0; j < size && totalError < bestError; j += 4)
             {
                 double error = buffer[(i + j) % size] - aligned[j];
                 totalError += error * error;
@@ -64,7 +63,8 @@ namespace TVK
 
     void ScopeVisualizer::drawScope(CDrawContext* context)
     {
-        if (buffer.size() < 2)
+        int size = aligned.size();
+        if (size != BufferSize)
         {
             return;
         }
@@ -91,11 +91,10 @@ namespace TVK
         context->setFrameColor(ScopeColor);
         context->setLineWidth(ScopeThickness);
 
-        int size = aligned.size();
         double halfHeight = viewSize.getHeight() / 2.0;
         double width = viewSize.getWidth();
 
-        for (int i = 0; i < size; i += SampleStep)
+        for (int i = 0; i < size; i += DrawStep)
         {
             CPoint linePoint(
                 (double)i * width / (double)size,

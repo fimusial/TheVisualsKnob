@@ -42,6 +42,7 @@ smtg_add_vst3plugin(TheVisualsKnob
     source/ui/switcher.cpp
     source/ui/switcher.h
     source/ui/visualizerbase.h
+    source/vendor/dj_fft.h
     source/version.h
 )
 
@@ -79,6 +80,7 @@ endif()
 
 source_group("Header Files/factories" REGULAR_EXPRESSION ".*/source/factories/.*\\.h$")
 source_group("Header Files/ui" REGULAR_EXPRESSION ".*/source/ui/.*\\.h$")
+source_group("Header Files/vendor" REGULAR_EXPRESSION ".*/source/vendor/.*\\.h$")
 
 source_group("Source Files/factories" REGULAR_EXPRESSION ".*/source/factories/.*\\.cpp$")
 source_group("Source Files/ui" REGULAR_EXPRESSION ".*/source/ui/.*\\.cpp$")
